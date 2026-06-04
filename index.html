@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#c93232" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="开票助手" />
+    <title>&#28436;&#21809;&#20250;&#24320;&#31080;&#25552;&#37266;</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="Concert ticket reminder">
+        <div class="intro">
+          <p class="eyebrow">Concert Ticket Timer</p>
+          <h1>&#28436;&#21809;&#20250;&#24320;&#31080;&#25552;&#37266;</h1>
+          <p class="subtitle">&#20445;&#23384;&#22810;&#20010;&#24320;&#31080;&#20219;&#21153;&#65292;&#21040;&#28857;&#25552;&#37266;&#24182;&#33258;&#21160;&#25171;&#24320;&#36141;&#31080;&#32593;&#39029;&#12290;</p>
+        </div>
+
+        <section class="countdown-hero" id="countdownHero">
+          <div class="countdown-heading">
+            <p class="eyebrow">Next Ticket Sale</p>
+            <h2 id="countdownTitle">&#26242;&#26080;&#24453;&#24320;&#31080;&#20219;&#21153;</h2>
+            <p id="countdownDate">&#28155;&#21152;&#20219;&#21153;&#21518;&#65292;&#36825;&#37324;&#20250;&#26174;&#31034;&#22823;&#23383;&#20498;&#35745;&#26102;&#12290;</p>
+          </div>
+          <strong class="countdown-clock" id="countdownClock">--:--:--</strong>
+          <button id="countdownOpenBtn" type="button" hidden>&#25171;&#24320;&#36141;&#31080;&#39029;&#38754;</button>
+        </section>
+
+        <form class="task-form" id="taskForm">
+          <label>
+            <span>&#28436;&#21809;&#20250;&#21517;&#31216;</span>
+            <input id="titleInput" type="text" placeholder="&#20363;&#22914;&#65306;&#21608;&#26411;&#28436;&#21809;&#20250;" required />
+          </label>
+
+          <label>
+            <span>&#24320;&#31080;&#26102;&#38388;</span>
+            <input id="timeInput" type="datetime-local" required />
+          </label>
+
+          <label>
+            <span>&#36141;&#31080;&#32593;&#39029;</span>
+            <input id="urlInput" type="url" placeholder="https://..." required />
+          </label>
+
+          <fieldset class="reminder-options">
+            <legend>&#22810;&#32423;&#25552;&#37266;</legend>
+            <label><input type="checkbox" name="reminder" value="30" checked /> &#25552;&#21069; 30 &#20998;&#38047;</label>
+            <label><input type="checkbox" name="reminder" value="10" checked /> &#25552;&#21069; 10 &#20998;&#38047;</label>
+            <label><input type="checkbox" name="reminder" value="5" checked /> &#25552;&#21069; 5 &#20998;&#38047;</label>
+            <label><input type="checkbox" name="reminder" value="1" checked /> &#25552;&#21069; 1 &#20998;&#38047;</label>
+            <label><input type="checkbox" name="reminder" value="0" checked /> &#21040;&#28857;&#25552;&#37266;</label>
+          </fieldset>
+
+          <button type="submit">&#20445;&#23384;&#25552;&#37266;</button>
+        </form>
+
+        <div class="toolbar">
+          <div>
+            <strong id="taskCount">0 &#20010;&#20219;&#21153;</strong>
+            <span id="nextHint">&#26242;&#26080;&#24453;&#25552;&#37266;&#20219;&#21153;</span>
+          </div>
+          <div class="toolbar-actions">
+            <button class="ghost" id="enableAutoOpenBtn" type="button">&#24320;&#21551;&#33258;&#21160;&#25171;&#24320;</button>
+            <button class="ghost" id="enableNotifyBtn" type="button">&#24320;&#21551;&#31995;&#32479;&#36890;&#30693;</button>
+          </div>
+        </div>
+
+        <section class="task-list" id="taskList" aria-live="polite"></section>
+
+        <section class="assistant-panel">
+          <div>
+            <p class="eyebrow">Safe Click Assistant</p>
+            <h2>&#23433;&#20840;&#25250;&#31080;&#21161;&#25163;</h2>
+            <p>&#25163;&#21160;&#21551;&#21160;&#21518;&#65292;&#21482;&#20250;&#28857;&#20987;&#8220;&#31435;&#21363;&#36141;&#20080;&#8221;&#12289;&#8220;&#25250;&#31080;&#8221;&#31561;&#36141;&#31080;&#20837;&#21475;&#12290;&#36935;&#21040;&#39564;&#35777;&#30721;&#12289;&#25552;&#20132;&#35746;&#21333;&#12289;&#30830;&#35748;&#35746;&#21333;&#25110;&#25903;&#20184;&#26102;&#20250;&#31435;&#21363;&#20572;&#27490;&#12290;</p>
+          </div>
+          <ol>
+            <li>&#22312; Chrome &#25110; Edge &#25171;&#24320;&#25193;&#23637;&#31243;&#24207;&#39029;&#38754;&#65292;&#24320;&#21551;&#24320;&#21457;&#32773;&#27169;&#24335;&#12290;</li>
+            <li>&#36873;&#25321;&#8220;&#21152;&#36733;&#24050;&#35299;&#21387;&#30340;&#25193;&#23637;&#31243;&#24207;&#8221;&#65292;&#25171;&#24320;&#26412;&#39033;&#30446;&#30340; <strong>ticket-helper-extension</strong> &#25991;&#20214;&#22841;&#12290;</li>
+            <li>&#25552;&#21069;&#30331;&#24405;&#36141;&#31080;&#32593;&#31449;&#12290;&#21040;&#36141;&#31080;&#39029;&#21518;&#65292;&#28857;&#20987;&#25193;&#23637;&#22270;&#26631;&#65292;&#20877;&#28857;&#8220;&#21551;&#21160;&#36741;&#21161;&#8221;&#12290;</li>
+          </ol>
+        </section>
+
+        <section class="install-panel" id="installPanel">
+          <div>
+            <p class="eyebrow">Install on iPhone</p>
+            <h2>&#23433;&#35013;&#21040; iPhone &#20027;&#23631;&#24149;</h2>
+            <p id="installStatus">&#29992; Safari &#25171;&#24320;&#26412;&#39029;&#38754;&#65292;&#28857;&#20987;&#8220;&#20998;&#20139;&#8221;&#65292;&#20877;&#36873;&#25321;&#8220;&#28155;&#21152;&#21040;&#20027;&#23631;&#24149;&#8221;&#12290;</p>
+          </div>
+          <div class="install-actions">
+            <button id="installAppBtn" type="button">&#23433;&#35013;&#24212;&#29992;</button>
+            <button class="ghost" id="showIosHelpBtn" type="button">&#26597;&#30475; iPhone &#23433;&#35013;&#27493;&#39588;</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="alarmDialog">
+      <div class="dialog-body">
+        <p class="eyebrow" id="alarmEyebrow">&#24320;&#31080;&#25552;&#37266;</p>
+        <h2 id="alarmTitle">&#20934;&#22791;&#25250;&#31080;</h2>
+        <p id="alarmTime"></p>
+        <div class="dialog-actions">
+          <button id="openNowBtn" type="button">&#25171;&#24320;&#32593;&#39029;</button>
+          <button class="ghost" id="closeDialogBtn" type="button">&#30693;&#36947;&#20102;</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="iosHelpDialog">
+      <div class="dialog-body">
+        <p class="eyebrow">iPhone Safari</p>
+        <h2>&#28155;&#21152;&#21040;&#20027;&#23631;&#24149;</h2>
+        <ol class="ios-steps">
+          <li>&#35831;&#20351;&#29992; Safari &#25171;&#24320;&#26412;&#39029;&#38754;&#12290;</li>
+          <li>&#28857;&#20987; Safari &#24213;&#37096;&#30340;&#8220;&#20998;&#20139;&#8221;&#22270;&#26631;&#12290;</li>
+          <li>&#21521;&#19979;&#28369;&#21160;&#65292;&#28857;&#20987;&#8220;&#28155;&#21152;&#21040;&#20027;&#23631;&#24149;&#8221;&#12290;</li>
+          <li>&#20174;&#20027;&#23631;&#24149;&#25171;&#24320;&#21518;&#65292;&#28857;&#20987;&#8220;&#24320;&#21551;&#31995;&#32479;&#36890;&#30693;&#8221;&#12290;</li>
+        </ol>
+        <p class="dialog-note">&#25552;&#37266;&#26368;&#31283;&#22949;&#30340;&#26041;&#24335;&#26159;&#22312;&#24320;&#31080;&#21069;&#20445;&#25345;&#24212;&#29992;&#25171;&#24320;&#12290;iOS &#21487;&#33021;&#20250;&#22312;&#24212;&#29992;&#20851;&#38381;&#21518;&#26242;&#20572;&#32593;&#39029;&#23450;&#26102;&#22120;&#12290;</p>
+        <div class="dialog-actions">
+          <button id="closeIosHelpBtn" type="button">&#30693;&#36947;&#20102;</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
